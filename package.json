@@ -1,0 +1,33 @@
+{
+  "name": "neon-protocol-breach",
+  "version": "1.6.0",
+  "description": "Neon Protocol: Breach - neon rhythm runner",
+  "main": "electron-main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:dir": "electron-builder --dir",
+    "dist:win": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^37.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.neonprotocol.breach",
+    "productName": "Neon Protocol Breach",
+    "asar": true,
+    "files": [
+      "index.html",
+      "styles.css",
+      "src/**/*",
+      "electron-main.cjs"
+    ],
+    "win": {
+      "target": ["portable"]
+    },
+    "portable": {
+      "artifactName": "Neon-Protocol-Breach-${version}.exe"
+    }
+  }
+}
