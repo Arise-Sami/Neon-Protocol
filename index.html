@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080b17" />
+  <title>Neon Protocol: Breach v1.6</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell" aria-label="Neon Protocol: Breach">
+    <canvas id="game" width="1280" height="720" aria-label="Neon Protocol game canvas"></canvas>
+
+    <section class="hud" aria-live="polite">
+      <div class="hud-brand">
+        <span class="hud-kicker">NEON PROTOCOL</span>
+        <span class="hud-title">BREACH // RHYTHM RUN // v1.6</span>
+      </div>
+      <div class="hud-stat hud-zone-stat">
+        <span class="hud-label">ZONE</span>
+        <strong id="zone-name">SKYLINE</strong>
+      </div>
+      <div class="hud-stat">
+        <span class="hud-label">DISTANCE</span>
+        <strong id="distance">0000m</strong>
+      </div>
+      <div class="hud-stat">
+        <span class="hud-label">SCORE</span>
+        <strong id="score">000000</strong>
+      </div>
+      <div class="hud-stat hud-combo-stat">
+        <span class="hud-label">COMBO</span>
+        <strong id="combo">x1</strong>
+      </div>
+      <div class="hud-stat">
+        <span class="hud-label">CORES</span>
+        <strong id="cores">00</strong>
+      </div>
+      <div class="hud-stat hud-health-stat">
+        <span class="hud-label">INTEGRITY</span>
+        <div class="health-track"><span id="health-bar"></span></div>
+      </div>
+      <div class="hud-chip" id="dash-chip">DASH READY</div>
+      <button class="hud-action" id="pause-button" type="button">PAUSE</button>
+      <button class="hud-action" id="fullscreen-button" type="button">FULLSCREEN</button>
+    </section>
+
+    <div class="tutorial-tip" id="tutorial-tip" aria-live="polite"></div>
+
+    <section class="overlay overlay-visible" id="start-overlay">
+      <div class="overlay-card">
+        <div class="eyebrow">SECTOR 07 // RHYTHM SIMULATION // v1.6</div>
+        <h1>NEON<br /><span>PROTOCOL</span></h1>
+        <p class="tagline">Keep moving. Break the line. Outrun the system.</p>
+        <div class="button-row">
+          <button class="primary-button" id="start-button">INITIALIZE RUN</button>
+          <button class="secondary-button" id="tutorial-button">TRAINING RUN</button>
+          <button class="secondary-button" id="menu-options-button">OPTIONS</button>
+        </div>
+        <div class="control-grid">
+          <span><b>A / D</b> MOVE</span>
+          <span><b>SPACE</b> JUMP</span>
+          <span><b>SHIFT</b> DASH</span>
+          <span><b>J</b> STRIKE</span>
+          <span><b>GAMEPAD</b> SUPPORTED</span>
+          <span><b>R</b> REBOOT</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="overlay" id="pause-overlay">
+      <div class="overlay-card compact">
+        <div class="eyebrow">SIGNAL HELD</div>
+        <h2>RUN PAUSED</h2>
+        <p>Press <b>P</b> to reconnect to the breach.</p>
+        <div class="button-row centered-row">
+          <button class="primary-button" id="resume-button">RESUME RUN</button>
+          <button class="secondary-button" id="pause-options-button">OPTIONS</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="overlay" id="options-overlay">
+      <div class="overlay-card compact options-card">
+        <div class="eyebrow">SYSTEM SETTINGS</div>
+        <h2>OPTIONS</h2>
+        <p>Small adjustments for a smoother run.</p>
+        <label class="option-row">
+          <span><b>SOUND EFFECTS</b><small>Movement, impacts, pickups</small></span>
+          <input type="checkbox" id="sfx-toggle" checked />
+        </label>
+        <label class="option-row">
+          <span><b>ENERGY MUSIC</b><small>Original procedural synthwave beat</small></span>
+          <input type="checkbox" id="music-toggle" checked />
+        </label>
+        <label class="option-row">
+          <span><b>SFX VOLUME</b><small>Increase impact and movement audio</small></span>
+          <input type="range" id="sfx-volume" min="0" max="100" step="5" value="85" />
+        </label>
+        <label class="option-row">
+          <span><b>MUSIC VOLUME</b><small>Set the energy level of the soundtrack</small></span>
+          <input type="range" id="music-volume" min="0" max="100" step="5" value="70" />
+        </label>
+        <label class="option-row">
+          <span><b>DIFFICULTY</b><small>Choose how quickly danger escalates</small></span>
+          <select id="difficulty-select">
+            <option value="relaxed">Relaxed</option>
+            <option value="standard">Standard</option>
+            <option value="hard">Hard</option>
+            <option value="expert">Expert</option>
+          </select>
+        </label>
+        <label class="option-row">
+          <span><b>BOT SKIN</b><small>Choose the runner's colorway</small></span>
+          <select id="skin-select">
+            <option value="void">Void</option>
+            <option value="chrono">Chrono</option>
+            <option value="imposter">Imposter</option>
+            <option value="cubie">Cubie</option>
+            <option value="wraith">Wraith</option>
+            <option value="bot">Bot</option>
+            <option value="nova">Nova</option>
+            <option value="ember">Ember</option>
+          </select>
+        </label>
+        <label class="option-row">
+          <span><b>MAP ROUTE</b><small>Choose a route or let the run rotate zones</small></span>
+          <select id="map-select">
+            <option value="auto">Auto Rotation</option>
+            <option value="skyline">Skyline</option>
+            <option value="reactor">Reactor</option>
+            <option value="market">Night Market</option>
+            <option value="orbital">Orbital Ring</option>
+            <option value="void">Void Core</option>
+          </select>
+        </label>
+        <label class="option-row">
+          <span><b>REDUCED MOTION</b><small>Less shake, glow, and particle motion</small></span>
+          <input type="checkbox" id="motion-toggle" />
+        </label>
+        <label class="option-row">
+          <span><b>RENDER RESOLUTION</b><small>Higher settings use more graphics power</small></span>
+          <select id="resolution-select">
+            <option value="1280x720">1280 × 720</option>
+            <option value="1600x900">1600 × 900</option>
+            <option value="1920x1080">1920 × 1080</option>
+          </select>
+        </label>
+        <label class="option-row">
+          <span><b>FRAME RATE LIMIT</b><small>Choose a smooth target for the PC build</small></span>
+          <select id="fps-select">
+            <option value="30">30 FPS</option>
+            <option value="60">60 FPS</option>
+            <option value="120">120 FPS</option>
+            <option value="0">Display</option>
+          </select>
+        </label>
+        <label class="option-row">
+          <span><b>DISPLAY SYNC</b><small>Use the screen's refresh timing when available</small></span>
+          <input type="checkbox" id="vsync-toggle" checked />
+        </label>
+        <div class="bindings-panel">
+          <div class="bindings-heading">KEYBOARD REMAPPING</div>
+          <div class="binding-row"><span>MOVE LEFT</span><button class="bind-button" data-action="left" id="bind-left" type="button">A</button></div>
+          <div class="binding-row"><span>MOVE RIGHT</span><button class="bind-button" data-action="right" id="bind-right" type="button">D</button></div>
+          <div class="binding-row"><span>JUMP</span><button class="bind-button" data-action="jump" id="bind-jump" type="button">SPACE</button></div>
+          <div class="binding-row"><span>DASH</span><button class="bind-button" data-action="dash" id="bind-dash" type="button">SHIFT</button></div>
+          <div class="binding-row"><span>STRIKE</span><button class="bind-button" data-action="attack" id="bind-attack" type="button">J</button></div>
+        </div>
+        <button class="secondary-button" id="close-options-button">CLOSE</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="gameover-overlay">
+      <div class="overlay-card">
+        <div class="eyebrow">CONNECTION LOST</div>
+        <h2>RUN TERMINATED</h2>
+        <p id="gameover-copy">The security grid caught your signal.</p>
+        <div class="final-score"><span id="final-distance">0000m</span><small>distance breached</small><strong id="final-score">000000 points</strong></div>
+        <button class="primary-button" id="restart-button">REBOOT RUN</button>
+        <p class="hint">Tip: dash through danger, then land clean.</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>
